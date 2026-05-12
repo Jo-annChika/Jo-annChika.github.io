@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jo-ann Obewe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+
+        :root {
+            --bg:            #2e2a38;
+            --card:          #f5f3f8;
+            --card-top:      #3d3550;
+            --card-top-2:    #332b48;
+            --lilac:         #9b7fd4;
+            --lilac-light:   #c4a8e8;
+            --lilac-pale:    #f0eaf8;
+            --lilac-border:  #e0d8ee;
+            --text-dark:     #2e2a38;
+            --text-light:    #f0eaf8;
+            --text-muted-d:  #b8aed0;
+            --text-muted-l:  #8a8294;
+            --grey:          #8a8590;
+            --shadow:        rgba(0,0,0,0.3);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ---- HEARTS BACKGROUND ---- */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 24 24'%3E%3Cpath fill='%238a8590' fill-opacity='0.08' d='M12 21.593c-5.63-5.539-11-10.297-11-14.402C1 3.498 3.498 1 6.5 1c1.922 0 3.573 1.073 4.5 2.748C11.927 2.073 13.578 1 15.5 1 18.502 1 21 3.498 21 7.191c0 4.105-5.37 8.863-11 14.402z'/%3E%3C/svg%3E");
+            background-size: 50px 50px;
+            background-repeat: repeat;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24'%3E%3Cpath fill='%239b7fd4' fill-opacity='0.05' d='M12 21.593c-5.63-5.539-11-10.297-11-14.402C1 3.498 3.498 1 6.5 1c1.922 0 3.573 1.073 4.5 2.748C11.927 2.073 13.578 1 15.5 1 18.502 1 21 3.498 21 7.191c0 4.105-5.37 8.863-11 14.402z'/%3E%3C/svg%3E");
+            background-size: 30px 30px;
+            background-position: 15px 15px;
+            background-repeat: repeat;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ---- CARD ---- */
+        .card {
+            position: relative;
+            z-index: 1;
+            background: var(--card);
+            border-radius: 28px;
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 12px 60px var(--shadow);
+        }
+
+        /* ---- CARD TOP (dark) ---- */
+        .card-top {
+            background: linear-gradient(135deg, var(--card-top) 0%, var(--card-top-2) 100%);
+            padding: 2.5rem 2rem 0;
+            text-align: center;
+        }
+
+        .photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center top;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--text-light);
+            margin: 1rem 0 0.3rem;
+            font-weight: 400;
+        }
+
+        .role {
+            font-size: 0.8rem;
+            color: var(--lilac-light);
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .location {
+            font-size: 0.78rem;
+            color: var(--grey);
+            margin-bottom: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .bio {
+            font-size: 0.85rem;
+            color: var(--text-muted-d);
+            line-height: 1.75;
+            font-weight: 300;
+            max-width: 360px;
+            margin: 0 auto 1.5rem;
+        }
+
+        /* ---- SOCIAL BUTTONS ---- */
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            padding-bottom: 2rem;
+        }
+
+        .socials a {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.4rem 1.1rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .socials a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* ---- WAVE ---- */
+        .wave {
+            height: 40px;
+            background: linear-gradient(135deg, var(--card-top) 0%, var(--card-top-2) 100%);
+            position: relative;
+        }
+
+        .wave::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: var(--card);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+        }
+
+        /* ---- CARD BODY (light) ---- */
+        .card-body {
+            padding: 1.5rem 1.75rem 2rem;
+            background: var(--card);
+        }
+
+        .section-label {
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--lilac);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--lilac-border);
+        }
+
+        /* ---- PROJECT ROWS ---- */
+        .projects {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .project {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.85rem 1rem;
+            background: #ffffff;
+            border: 1px solid var(--lilac-border);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-dark);
+            box-shadow: 0 1px 4px rgba(107, 79, 168, 0.06);
+            transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+        }
+
+        .project:hover {
+            background: var(--lilac-pale);
+            transform: translateX(4px);
+            box-shadow: 0 4px 16px rgba(107, 79, 168, 0.12);
+        }
+
+        .project-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            background: var(--lilac-pale);
+            border: 1px solid var(--lilac-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .project-info { flex: 1; }
+
+        .project-title {
+            font-size: 0.87rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.15rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .project-desc {
+            font-size: 0.74rem;
+            color: var(--text-muted-l);
+            font-weight: 300;
+            line-height: 1.4;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .project-arrow {
+            color: var(--lilac);
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        /* ---- FOOTER ---- */
+        .card-footer {
+            padding: 1rem 1.75rem;
+            background: var(--lilac-pale);
+            border-top: 1px solid var(--lilac-border);
+            text-align: center;
+            font-size: 0.72rem;
+            color: var(--text-muted-l);
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* ---- RESPONSIVE ---- */
+        @media (max-width: 520px) {
+            .card { border-radius: 20px; }
+            .card-top { padding: 1.75rem 1.25rem 0; }
+            .card-body { padding: 1.25rem 1.25rem 1.5rem; }
+            .name { font-size: 1.5rem; }
+            .photo { width: 160px; height: 160px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+
+        <!-- TOP DARK SECTION -->
+        <header class="card-top">
+            <img src="images/profile.jpg" alt="Photo of Jo-ann Obewe" class="photo">
+            <h1 class="name">Jo-ann Obewe</h1>
+            <p class="role">Information Technology (IoT) Student · Savonia UAS</p>
+            <p class="location">📍 Kuopio, Finland</p>
+            <p class="bio">
+                I am an IoT student at Savonia UAS in Kuopio, Finland.
+                In my free time I enjoy photography, baking, cooking, and reading.
+            </p>
+            <nav class="socials">
+                <a href="https://github.com/Jo-annChika" target="_blank">GitHub</a>
+                <a href="https://www.linkedin.com/in/jo-ann-obewe-282482334" target="_blank">LinkedIn</a>
+                <a href="mailto:joannobewe@gmail.com">Email</a>
+            </nav>
+        </header>
+
+        <!-- WAVE TRANSITION -->
+        <div class="wave" aria-hidden="true"></div>
+
+        <!-- BOTTOM LIGHT SECTION -->
+        <main class="card-body">
+            <p class="section-label">My Projects</p>
+            <div class="projects">
+
+                <a href="https://jo-annchika.github.io/Browser-programing/" target="_blank" class="project">
+                    <div class="project-icon">🌐</div>
+                    <div class="project-info">
+                        <div class="project-title">Browser Programming Portfolio</div>
+                        <div class="project-desc">My school portfolio with a weather app and API demo.</div>
+                    </div>
+                    <span class="project-arrow">→</span>
+                </a>
+
+                <a href="https://jo-annchika.github.io/photography-page/" target="_blank" class="project">
+                    <div class="project-icon">📷</div>
+                    <div class="project-info">
+                        <div class="project-title">Photography Page</div>
+                        <div class="project-desc">A personal photography page showcasing my photos.</div>
+                    </div>
+                    <span class="project-arrow">→</span>
+                </a>
+
+                <a href="https://notesapp-brdcmbgyh-dadstar07-4302s-projects.vercel.app/" target="_blank" class="project">
+                    <div class="project-icon">📝</div>
+                    <div class="project-info">
+                        <div class="project-title">Notes App</div>
+                        <div class="project-desc">A notes application for managing personal notes. Deployed on Vercel.</div>
+                    </div>
+                    <span class="project-arrow">→</span>
+                </a>
+
+                <a href="https://pinkybraidsfi-7thcta67g-dadstar07-4302s-projects.vercel.app/#home" target="_blank" class="project">
+                    <div class="project-icon">💅</div>
+                    <div class="project-info">
+                        <div class="project-title">Pinky Braids</div>
+                        <div class="project-desc">A website for a hair braiding service. Deployed on Vercel.</div>
+                    </div>
+                    <span class="project-arrow">→</span>
+                </a>
+
+                <a href="https://github.com/Jo-annChika/smart-home-controller" target="_blank" class="project">
+                    <div class="project-icon">🏠</div>
+                    <div class="project-info">
+                        <div class="project-title">Smart Home Controller</div>
+                        <div class="project-desc">A Python-based smart home controller for IoT devices and sensors.</div>
+                    </div>
+                    <span class="project-arrow">→</span>
+                </a>
+
+            </div>
+        </main>
+
+        <footer class="card-footer">
+            &copy; 2025 Jo-ann Obewe
+        </footer>
+
+    </div>
+
+</body>
+</html>
